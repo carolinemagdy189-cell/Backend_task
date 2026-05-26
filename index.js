@@ -1,3 +1,5 @@
+
+
 const express = require("express");
 const morgan = require("morgan");
 const mongoose = require("mongoose");
@@ -11,6 +13,13 @@ const cors = require("cors");
 dotenv.config();
 
 const app = express()
+
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "UP",
+    message: "Server is running smoothly",
+  });
+});
 
 // app level middlewares
 app.use(cors());
